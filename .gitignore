@@ -41,9 +41,7 @@ build/
 #images
 *.png
 
-# Logs
-*.log
-logs/
+
 
 # OS artifacts
 .DS_Store
