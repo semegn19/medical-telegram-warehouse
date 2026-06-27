@@ -36,7 +36,7 @@ IMAGE_DIR.mkdir(parents=True, exist_ok=True)
 ####################################################
 
 CHANNELS = [
-    # "CheMed123",
+    "CheMed123",
     "lobelia4cosmetics",
     "tikvahpharma"
 ]
