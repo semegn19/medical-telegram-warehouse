@@ -1,0 +1,118 @@
+version: 2
+
+models:
+
+  - name: dim_channels
+    description: >
+      Dimension table containing one record for each Telegram channel.
+      It stores descriptive information about the channel, including its
+      category, posting activity, and aggregated engagement metrics.
+
+    columns:
+
+      - name: channel_key
+        description: Surrogate primary key uniquely identifying each Telegram channel.
+        tests:
+          - unique
+          - not_null
+
+      - name: channel_name
+        description: Name or username of the Telegram channel.
+
+      - name: channel_type
+        description: Category of the Telegram channel (Medical, Pharmaceutical, or Cosmetics).
+
+      - name: first_post_date
+        description: Timestamp of the earliest message scraped from the channel.
+
+      - name: last_post_date
+        description: Timestamp of the most recent message scraped from the channel.
+
+      - name: total_posts
+        description: Total number of messages scraped from the channel.
+
+      - name: avg_views
+        description: Average number of views received by messages in the channel.
+
+  - name: dim_dates
+    description: >
+      Date dimension used for time-based analysis of Telegram messages.
+      It contains calendar attributes that support filtering and aggregation.
+
+    columns:
+
+      - name: date_key
+        description: Surrogate date key in YYYYMMDD format.
+        tests:
+          - unique
+          - not_null
+
+      - name: full_date
+        description: Calendar date.
+
+      - name: day_of_week
+        description: Numeric day of the week (0 = Sunday, 6 = Saturday).
+
+      - name: day_name
+        description: Name of the day of the week.
+
+      - name: week_of_year
+        description: Week number within the year.
+
+      - name: month
+        description: Numeric month.
+
+      - name: month_name
+        description: Name of the month.
+
+      - name: quarter
+        description: Quarter of the year.
+
+      - name: year
+        description: Calendar year.
+
+      - name: is_weekend
+        description: Indicates whether the date falls on a weekend.
+
+  - name: fct_messages
+    description: >
+      Fact table containing one record per Telegram message.
+      It stores message content, engagement metrics, and foreign keys
+      linking to the channel and date dimensions.
+
+    columns:
+
+      - name: message_id
+        description: Unique identifier of the Telegram message.
+        tests:
+          - unique
+          - not_null
+
+      - name: channel_key
+        description: Foreign key referencing the associated Telegram channel.
+        tests:
+          - relationships:
+              to: ref('dim_channels')
+              field: channel_key
+
+      - name: date_key
+        description: Foreign key referencing the date dimension.
+        tests:
+          - relationships:
+              to: ref('dim_dates')
+              field: date_key
+
+      - name: message_text
+        description: Text content of the Telegram message.
+
+      - name: message_length
+        description: Number of characters in the message text.
+
+      - name: views
+        description: Total number of views recorded for the message.
+
+      - name: forwards
+        description: Number of times the message was forwarded.
+
+      - name: has_image
+        description: Indicates whether the message contains an image.
