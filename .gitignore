@@ -54,3 +54,5 @@ Thumbs.db
 
 
 *.session
+.tmp_dagster_home_mqfnbi9r/
+*.pt
