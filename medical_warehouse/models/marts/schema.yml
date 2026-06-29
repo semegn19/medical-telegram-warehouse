@@ -116,3 +116,32 @@ models:
 
       - name: has_image
         description: Indicates whether the message contains an image.
+  - name: fct_image_detections
+    description: >
+      Fact table containing YOLO object detection results
+      for Telegram message images.
+
+    columns:
+
+      - name: message_id
+        description: Telegram message identifier.
+
+      - name: channel_key
+        description: Foreign key to dim_channels.
+
+      - name: date_key
+        description: Foreign key to dim_dates.
+
+      - name: detected_class
+        description: Object detected by YOLOv8.
+
+      - name: confidence_score
+        description: Detection confidence score.
+
+      - name: image_category
+        description: >
+          Image category derived from detected objects.
+          Possible values are promotional,
+          product_display,
+          lifestyle,
+          and other.
